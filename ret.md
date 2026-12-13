@@ -12,7 +12,7 @@
 ![Blinky running on STM32F4](img/lab1/LED_Blink.png)
 
 *Evidence of the board running the Blinky sample:*
-![Blinky running on STM32F4](img/Blinky.png)
+![Blinky running on STM32F4](img/lab1/Blinky.png)
 
 ### Task B: Serial Console and Timing Measurements
 *Evidence of the serial console showing the custom message:*
