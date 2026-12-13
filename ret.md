@@ -8,9 +8,6 @@
 ## §3 Week-1 Evidence
 
 ### Task A: Blinky (Environment Cross-check)
-*Evidence of the board running the LED_Blink sample:*
-![Blinky running on STM32F4](img/lab1/LED_Blink.png)
-
 *Evidence of the board running the Blinky sample:*
 ![Blinky running on STM32F4](img/lab1/Blinky.png)
 
