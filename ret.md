@@ -22,7 +22,7 @@
 ![Serial Console Output](img/tiempo_pristine.png)
 
 *Evidence of the serial console showing the custom message:*
-![Serial Console Output](img/tiempo_incremental.png)
+![Serial Console Output][def]
 
 **Timing Table:**
 | Measurement | Your Value | Target |
@@ -39,3 +39,5 @@
 | REQ-SAMP-01 | The system shall sample sensors at 1 kHz with bounded jitter. | Hard | 1 ms | 1 ms | ____ |
 | REQ-TELEM-01 | The system shall send telemetry to the Hub every 1000 ms. | Soft | 1000 ms | N/A | ____ |
 | REQ-CONS-01 | The console shall respond to commands (e.g., `status`) without blocking the system. | Firm | Aperiodic | 100 ms | ____ |
+
+[def]: img/tiempo_incremental.png
