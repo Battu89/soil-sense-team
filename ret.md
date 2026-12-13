@@ -18,11 +18,17 @@
 *Evidence of the serial console showing the custom message:*
 ![Serial Console Output](img/consola.png)
 
+*Evidence of the serial console showing the custom message:*
+![Serial Console Output](img/tiempo_pristine.png)
+
+*Evidence of the serial console showing the custom message:*
+![Serial Console Output](img/tiempo_incremental.png)
+
 **Timing Table:**
 | Measurement | Your Value | Target |
 | :--- | :--- | :--- |
-| Edit → build → flash (Pristine, with `-p`) | [PON TU TIEMPO AQUÍ] s | < 60 s |
-| Same, incremental build (without `-p`) | [PON TU TIEMPO AQUÍ] s | |
+| Edit → build → flash (Pristine, with `-p`) | 47 s | < 60 s |
+| Same, incremental build (without `-p`) | 1 s | |
 
 ## §1 Initial Task Set
 
