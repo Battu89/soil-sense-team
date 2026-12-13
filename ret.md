@@ -19,9 +19,6 @@
 ![Serial Console Output](img/lab1/consola.png)
 
 *Evidence of the serial console showing the custom message:*
-![Serial Console Output](img/lab1/tiempo_pristine.png)
-
-*Evidence of the serial console showing the custom message:*
 ![Serial Console Output][def]
 
 **Timing Table:**
