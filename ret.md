@@ -18,6 +18,14 @@
 *Evidence of the serial console showing the custom message:*
 ![Serial Console Output](img/lab1/consola.png)
 
+### Task B: Serial Console and Timing Measurements
+*Evidence of the serial console showing the custom message:*
+![Serial Console Output](img/lab1/tiempo_pristine.png)
+
+### Task B: Serial Console and Timing Measurements
+*Evidence of the serial console showing the custom message:*
+![Serial Console Output](img/lab1/tiempo_incremental.png)
+
 *Evidence of the serial console showing the custom message:*
 ![Serial Console Output][def]
 
