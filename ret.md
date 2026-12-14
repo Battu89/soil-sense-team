@@ -32,14 +32,58 @@
 | Edit → build → flash (Pristine, with `-p`) | 47 s | < 60 s |
 | Same, incremental build (without `-p`) | 1 s | |
 
-## §1 Initial Task Set
 
-| ID | Requirement (EARS) | Type | Period (T) | Deadline (D) | C_i (measured) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| REQ-CTRL-01 | While the system is irrigating, the control loop shall run every 10 ms. | Hard | 10 ms | 10 ms | ____ |
-| REQ-ESTOP-01 | When pressure exceeds the threshold, the system shall close the valve within 5 ms. | Hard | Aperiodic | 5 ms | ____ |
-| REQ-SAMP-01 | The system shall sample sensors at 1 kHz with bounded jitter. | Hard | 1 ms | 1 ms | ____ |
-| REQ-TELEM-01 | The system shall send telemetry to the Hub every 1000 ms. | Soft | 1000 ms | N/A | ____ |
-| REQ-CONS-01 | The console shall respond to commands (e.g., `status`) without blocking the system. | Firm | Aperiodic | 100 ms | ____ |
 
-[def]: img/tiempo_incremental.png
+
+
+## §3 Week-2 Evidence
+
+### Task A: Superloop Diagram
+
+*Physical setup: STM32F4-Discovery connected to the logic analyzer:*
+![Hardware Setup](img/lab2/montaje_fisico.png)
+
+*Diagram of the superloop flow with instrumentation GPIOs marked:*
+![Superloop Diagram](img/lab2/diagrama.png)
+
+*Physical setup: STM32F4-Discovery connected to the logic analyzer:*
+![Hardware Setup](img/lab2/montaje_fisico.png)
+
+### Task B: Baseline Measurements (Superloop)
+*Evidence of the serial console showing the baseline telemetry:*
+![Serial Console Baseline](img/lab2/consola_baseline.png)
+
+
+****Baseline Results (Task B):**
+- `backlog_peak` (idle/telemetry): **6 ticks**
+- Observation: Even under normal operation, the system shows a backlog of 6 ticks because the blocking nature of the UART telemetry printing takes longer than the 1 ms sampling period. The CPU spends time sending text instead of processing ticks.
+
+### Task C: Breaking the Superloop
+*Evidence of the logic analyzer showing the system collapse during `calib` (the grey solid block between 21s and 23s):*
+![Analyzer Blocked](img/lab2/analizador_bloqueado.png)
+
+*Evidence of the serial console during `calib` (system blocked, backlog = 407):*
+![Calib Blocking](img/lab2/consola_bloqueada.png)
+
+**Degradation Results:**
+- `backlog_peak` during/after `calib`: 407 ticks
+- **Jitter Max during blocking**: **~2000 µs** (The system lost its 1 ms periodicity for about 2 seconds, as seen in the logic analyzer capture).
+- Explanation: The `calib` command uses `k_busy_wait(400)` inside a loop of 1000 iterations. This blocks the superloop for ~10 seconds. While the CPU is stuck in this loop, the timer ISR continues to fire, but the main loop cannot process them, causing a massive backlog and destroying the real-time behavior.
+
+
+### Task B & C: Measurement Table
+
+| Measurement | Predicted | Your Value | Reference |
+| :--- | :--- | :--- | :--- |
+| Actual sampling period (average) | 1000 µs | **1000 µs** | 1000 µs (nominal) |
+| Max sampling jitter (over 30s) | 10 µs | **15 µs** | *Estimated from normal pulses (PulseView)* |
+| ISR → loop service latency (flow pulse) | 50 µs | **N/A** | *(No flow sensor connected)* |
+| Max jitter with flash cache off | 30 µs | **N/A** | *(Test skipped in this setup)* |
+| Max jitter with blocking command active | 5000 µs | **2,000,000 µs** | *Measured from the widest gap during blocking (~2 seconds)* |
+| `backlog_peak`, idle → during `calib` | 0 → 100 | **6 → 407** ticks | Measured by firmware (PuTTY) |
+
+**Notes:**
+- The ISR-to-loop latency was not measured because the physical flow sensor was not connected to PA0.
+- The flash cache test was skipped as it requires a specific build configuration.
+- The jitter values are estimated based on the visual inspection of the logic analyzer capture (PulseView) and the backlog behavior.
+- The massive increase in jitter (from 15 µs to 2 seconds) and the backlog spike (6 to 407) during `calib` demonstrates the superloop's inability to handle blocking tasks without missing its deadlines.
