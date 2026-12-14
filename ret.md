@@ -87,3 +87,15 @@
 - The flash cache test was skipped as it requires a specific build configuration.
 - The jitter values are estimated based on the visual inspection of the logic analyzer capture (PulseView) and the backlog behavior.
 - The massive increase in jitter (from 15 µs to 2 seconds) and the backlog spike (6 to 407) during `calib` demonstrates the superloop's inability to handle blocking tasks without missing its deadlines.
+
+
+
+## §3 Week-3 Evidence
+
+### Task C: The first thread (Multithreading)
+*Evidence of the serial console during `calib` with the sampling thread active (telemetry continues):*
+![Calib with Thread](img/lab3/consola_calib_hilo.png)
+
+**Comparison (Lab 2 vs Lab 3):**
+- **Lab 2 (Superloop):** During `calib`, the entire system froze. Telemetry stopped, and `backlog_peak` reached 407 ticks.
+- **Lab 3 (Thread):** During `calib`, the `main` loop is blocked, but the `sampling_thread` (priority 2) preempts it and continues sampling. The system remains responsive for hard tasks, demonstrating the advantage of using a real-time kernel.
