@@ -46,8 +46,6 @@
 *Diagram of the superloop flow with instrumentation GPIOs marked:*
 ![Superloop Diagram](img/lab2/diagrama.png)
 
-*Physical setup: STM32F4-Discovery connected to the logic analyzer:*
-![Hardware Setup](img/lab2/montaje_fisico.png)
 
 ### Task B: Baseline Measurements (Superloop)
 *Evidence of the serial console showing the baseline telemetry:*
