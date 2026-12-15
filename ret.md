@@ -99,3 +99,36 @@
 **Comparison (Lab 2 vs Lab 3):**
 - **Lab 2 (Superloop):** During `calib`, the entire system froze. Telemetry stopped, and `backlog_peak` reached 407 ticks.
 - **Lab 3 (Thread):** During `calib`, the `main` loop is blocked, but the `sampling_thread` (priority 2) preempts it and continues sampling. The system remains responsive for hard tasks, demonstrating the advantage of using a real-time kernel.
+
+
+### Task C: The First Thread (Multithreading)
+*Evidence of the serial console during `calib` with the sampling thread active:*
+![Calib with Thread](img/lab3/consola_calib_hilo.png)
+
+**Analysis (Lab 2 vs Lab 3):**
+- **Lab 2 (Superloop):** During `calib`, the entire system froze. The `backlog_peak` jumped to **407 ticks**.
+- **Lab 3 (Thread):** During `calib`, the `main` loop is blocked (because `calib` uses `k_busy_wait`), and telemetry stops. The `backlog` jumped to **401 ticks**. 
+- **Conclusion:** Although the sampling thread has higher priority and continues to run, the accumulation of `control_pending` events still occurs because the main loop cannot process them during the blocking command. However, the thread itself was not starved, and the system recovered immediately after `calib` finished.
+
+
+### Task A & B: S3 Port and Silicon Comparison
+*Evidence of the superloop running on the ESP32-S3:*
+![S3 Serial Console](img/lab3/consola_s3.png)
+
+*Baseline telemetry with the sampling thread active (backlog = 0):*
+![Baseline Thread](img/lab3/consola_baseline_hilo.png)
+
+**Notes:**
+- The port from STM32 to ESP32-S3 required **0 lines of C code changes** (handled by devicetree overlay).
+- With the sampling thread active, `backlog` dropped to **0** (from 6 in the superloop).
+
+### Task C: The First Thread (Multithreading)
+*Evidence of the `status` command showing `lat_peak_us=5` and `backlog_peak=0`:*
+![Status with Thread](img/lab3/consola_status_hilo.png)
+
+**Results:**
+- `backlog_peak`: **0 ticks**
+- `lat_peak_us`: **5 µs**
+- **Analysis:** The sampling thread runs at priority 2 and wakes up via the `tick_q` message queue. The worst-case latency from the timer ISR to the thread start is only 5 µs, proving that the kernel isolates the sampling task from the blocking main loop.
+
+
